@@ -16,11 +16,10 @@ Install Application
 git clone https://github.com/NichBou/Hampelmann.git
 
 cd Hampelmann
-
-sudo ./build.sh
+sudo bash build.sh
 ```
 
 Start
 ```
-sudo ./run.sh
+sudo bash run.sh
 ```
