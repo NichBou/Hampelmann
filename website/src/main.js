@@ -115,6 +115,10 @@ function start_game() {
         alert("Bitte gib nen Username an Bruder!");
         return false;
     }
-    ws_send(SETTINGS);
+
+    msg = create_msg("callForStart",SETTINGS);
+    ws_send(msg);
     console.log(SETTINGS);
 }
+
+
