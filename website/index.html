@@ -9,12 +9,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/web-socket-js/1.0.0/web_socket.min.js"></script>
     <script src="src/client.js"></script>
     <script src="src/showcase.js"></script>
+    <script src="src/test.js"></script>
     <script src="src/main.js"></script>
     <title>Document</title>
 </head>
 <body>
     <div class="container" id="main_container">
-        <div class="row">
+        <div class="row" id="main_ui">
             <div class="col-lg-4 centerMe">
             </div>
             <div class="col-lg-4 centerMe ui_div">
@@ -58,12 +59,210 @@
             <div class="col-lg-1 centerMe">
 
             </div>
-            <div class="col-sm-2 centerMe ui_div" id="showcase_div" style="padding-left: 0px !important; padding-right: 0px !important; padding: 0rem !important;">
+            <div class="col-sm-2 centerMe ui_div" id="showcase_div">
                 <canvas id="showcase" width="300" height="400"></canvas>
             </div>
         </div>
-        
+        <div class="row" id="test_ui">
+            <div class="col-lg-3">
+            </div>
+            <div class="col-lg-6" style="padding: 2rem; background-color: rgba(255,255,255,0.9); border-radius: 1.5rem; border: 4px solid rgba(180,180,180,1);">
+                <div class="row margin-ten">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_1" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_1" onclick="press_lamp(this.id)">Press 1</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_2" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_2" onclick="press_lamp(this.id)">Press 2</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_3" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_3" onclick="press_lamp(this.id)">Press 3</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-ten">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_4" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_4" onclick="press_lamp(this.id)">Press 4</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_5" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_5" onclick="press_lamp(this.id)">Press 5</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_6" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_6" onclick="press_lamp(this.id)">Press 6</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-ten">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_7" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_7" onclick="press_lamp(this.id)">Press 7</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_8" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_8" onclick="press_lamp(this.id)">Press 8</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_9" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_9" onclick="press_lamp(this.id)">Press 9</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-ten">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_10" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_10" onclick="press_lamp(this.id)">Press 10</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_11" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_11" onclick="press_lamp(this.id)">Press 11</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_12" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_12" onclick="press_lamp(this.id)">Press 12</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-ten">
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_13" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_13" onclick="press_lamp(this.id)">Press 13</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_14" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_14" onclick="press_lamp(this.id)">Press 14</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <img id="testlampe_15" src="img/model/lampe_0.png" widht="30" height="auto">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12 flex-mid">
+                                <button class="test_btns" id="press_15" onclick="press_lamp(this.id)">Press 15</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2">
+            </div>
+        </div>
     </div>
+    <button id="test_btn" data-open-test="false" onclick="open_test(this)">Test</button>
     <b id="header">Hampelmann</b>
 </body>
 </html>

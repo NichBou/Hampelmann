@@ -52,6 +52,22 @@ function open_settings(btn) {
         return;
     }
 }
+function open_test(btn) {
+    var open = btn.dataset.openTest;
+
+    if(open == "true") {
+        document.getElementById("test_ui").style.display = "none";
+        document.getElementById("main_ui").style.display = "flex";
+        btn.dataset.openTest = "false";
+        return;
+    }
+    else {
+        document.getElementById("test_ui").style.display = "flex";
+        document.getElementById("main_ui").style.display = "none";
+        btn.dataset.openTest = "true";
+        return;
+    }
+}
 
 function change_setting(e) {
     btn = e.target;

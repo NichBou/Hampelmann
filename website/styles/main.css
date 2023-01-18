@@ -118,4 +118,41 @@
 }
 #showcase_div {
     display: none;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    padding: 0rem !important;
+}
+
+#test_ui {
+    display: none;
+    margin-top: 250px;
+}
+.flex-mid {
+    margin-top: 3px;
+    display: flex;
+    justify-content: center;
+}
+.margin-ten {
+    margin-top: 20px;
+}
+.test_btns {
+    border: 3px solid #a06389;
+    color: #fffcf1;
+    background-color: #cb7ca2; 
+}
+#test_btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    color: #fffcf1;
+    font-size: 32px;
+    border-radius: 10px;
+}
+#test_btn[data-open-test="true"] {
+    border: 4px inset #754362; 
+    background-color: #a63c6f;
+}
+#test_btn[data-open-test="false"] {
+    border: 4px solid #a06389; 
+    background-color: #cb7ca2;
 }
