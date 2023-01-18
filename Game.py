@@ -1,18 +1,32 @@
+TESTING = True
+
 import json
-import board
+import tornado
+if not TESTING:
+    import board
 import threading
 from modules.tools.NeoPixelTools import NeoPixelManager
+from modules.tools.MCP3008Tools import MCP3008Manager
+import websocket
 
-# Might change
+
+# D10, D12, D18 or D21
 NEOPIXEL_PIN = board.D18
-MCP_CLK_PIN = board.SPI0_CLK
+
+MCP_CLK_PIN = board.SCLK
+
 
 class Game:
     def __init__(self):
         self.config = self.read_config()
         self.colors = self.read_colors()
 
-        self.NeopixelManager = NeoPixelManager()
+        # Set Pin to 
+        self.NeopixelManager = NeoPixelManager(NEOPIXEL_PIN)
+        self.Mcp3008Manager = MCP3008Manager(MCP_CLK_PIN)
+
+    def show_ui(self):
+        self.UIManager.start()
 
     def show_async(func):
         t = threading.Thread(target=func, daemon=True)
@@ -26,6 +40,9 @@ class Game:
     def read_colors(self):
         with open("colors.json") as f:
             return json.loads(f.readlines())
+    
+    def start_webserver(self):
+        websocket.main()
 
     
 

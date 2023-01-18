@@ -61,6 +61,3 @@ def main():
     server = tornado.httpserver.HTTPServer(tornado_app)
     server.listen(options.port)
     tornado.ioloop.IOLoop.instance().start()
-
-if __name__ == '__main__':
-    main()
