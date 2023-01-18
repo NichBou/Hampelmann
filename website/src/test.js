@@ -1,6 +1,6 @@
 function press_lamp(lampid) {
     msg = create_msg("activateLamp", {
-        lampId : lampid
+        lampId : lampid.split("_")[1]
     });
     ws_send(msg);
 }

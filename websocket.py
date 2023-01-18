@@ -35,16 +35,12 @@ class MyWebSocket(tornado.websocket.WebSocketHandler):
 
         if msg["event"] == "activateLamp":
             lampID = msg["data"]["lampId"]
-            newmsg = {
-                "event" : "testConfirm",
-                "data" : {
-                    "lampId" : lampID
-                }
-            }
+            newmsg = {"event" : "testConfirm","data" : {"lampId" : lampID}}
+            parsed = json.dumps(newmsg)
+            print(parsed)
             # send other clients this message
             for c in MyWebSocket.clients:
-                if c != self:
-                    c.write_message(newmsg)
+                c.write_message(parsed)
         
 
     def on_close(self):
