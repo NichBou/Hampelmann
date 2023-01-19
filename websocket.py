@@ -37,11 +37,18 @@ class MyWebSocket(tornado.websocket.WebSocketHandler):
             lampID = msg["data"]["lampId"]
             newmsg = {"event" : "testConfirm","data" : {"lampId" : lampID}}
             parsed = json.dumps(newmsg)
-            print(parsed)
+            
             # send other clients this message
             for c in MyWebSocket.clients:
                 c.write_message(parsed)
-        
+        if msg["event"] == "callForStart":
+            
+            newmsg = {"event" : "confirmStart"}
+            parsed = json.dumps(newmsg)
+            
+            # send other clients this message
+            for c in MyWebSocket.clients:
+                c.write_message(parsed)
 
     def on_close(self):
         print ("WebSocket closed")
@@ -57,3 +64,6 @@ def main():
     server = tornado.httpserver.HTTPServer(tornado_app)
     server.listen(options.port)
     tornado.ioloop.IOLoop.instance().start()
+
+if __name__ == "__main__":
+    main()

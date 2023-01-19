@@ -1,3 +1,6 @@
+body {
+    background-color: black;
+}
 .container {
     max-width: 100%;
     position: absolute;
@@ -7,7 +10,7 @@
 }
 #main_container {
     background-image: url("../img/background/background.png");
-    background-size: cover;
+    background-size: 1920px 1080px;
 }
 .centerMe {
     text-align: center;
@@ -81,8 +84,18 @@
     font-weight: bold;
     display: none;
 }
+#main_ui {
+    opacity: 1;
+    transition: 500ms all;
+}
+#main_ui[data-hide-me="true"] {
+    opacity: 0;
+}
+#main_ui[data-hide-me="false"] {
+    opacity: 1;
+}
 .ui_div {
-    margin-top: 21rem;
+    margin-top: 25rem;
     padding: 2rem;
     background-color: rgba(255,255,255,0.9);
     border-radius: 1.5rem;

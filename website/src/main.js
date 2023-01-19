@@ -21,7 +21,7 @@ window.onload = () => {
         websocket = false;
     }
     
-    var msg = { event: 'register', };
+    var msg = { event: 'newClient', };
     ws_send(msg);
 
     img_preloader();

@@ -37,8 +37,11 @@ function open_ws(msg){
         console.log(evt.data);
         msg = JSON.parse(evt.data)
 
-        if(msg["event"] == "testConfirm" ){
+        if(msg["event"] == "testConfirm"){
           lampe_anschalten(msg.data.lampId);
+        }
+        if(msg["event"] == "confirmStart"){
+          getReady();
         }
     };
 
