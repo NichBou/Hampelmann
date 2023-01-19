@@ -1,269 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
+    <!-- Das ist der Head, er enthält alle verknüpften Dateien, sowie die Metadaten und den Titel des Dokuments-->
 <head>
+    <!-- Das ist ein meta-Tag, er bestimmt die Codierung der Website -->
     <meta charset="UTF-8">
+    <!-- Das ist ein meta-Tag, er bestimmt die Skalierung des Viewports und wie sich dieser bei verschiedenen Endgeräten skalieren soll -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Das ist ein meta-Tag, er simuliert einen HTTP Response Header -->
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Das ist ein link-Tag, er bindet Bootstrap über einen Weblink in die Website ein -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!-- Das ist ein link-Tag, er bindet das main.css Stylesheet in der Website ein -->
     <link rel="stylesheet" href="styles/main.css">
+    <!-- Das ist ein script-Tag, er importiert die web_socket.min.js Script-Datei um Websockets zu integrieren -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/web-socket-js/1.0.0/web_socket.min.js"></script>
+    <!-- Das ist ein script-Tag, er importiert die client.js Script-Datei -->
     <script src="src/client.js"></script>
+    <!-- Das ist ein script-Tag, er importiert die gameView.js Script-Datei -->
     <script src="src/gameView.js"></script>
+    <!-- Das ist ein script-Tag, er importiert die showcase.js Script-Datei -->
     <script src="src/showcase.js"></script>
+    <!-- Das ist ein script-Tag, er importiert die test.js Script-Datei -->
     <script src="src/test.js"></script>
+    <!-- Das ist ein script-Tag, er importiert die main.js Script-Datei -->
     <script src="src/main.js"></script>
+    <!-- Das ist der Titel, er zeigt dem Nutzer den Titel der Website an -->
     <title>Document</title>
 </head>
+<!-- Das ist der Body, er enthält alle angezeigten Elemente-->
 <body>
+    <!-- Das ist der Container, er enthält die angezeigten Steuerelemente -->
     <div class="container" id="main_container">
+        <!-- Das ist eine Reihe, sie enthält Spalten-->
         <div class="row" id="main_ui">
+            <!-- Das ist eine Spalte, sie enthält nichts und ist nur als Platzhalter da-->
             <div class="col-lg-4 centerMe">
             </div>
+            <!-- Das ist eine Spalte, sie enthält eine Reihe mit 2 Spalten-->
             <div class="col-lg-4 centerMe ui_div">
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row"> 
+                    <!-- Das ist eine Spalte, sie enthält den Settings Button-->
                     <div class="col-lg-3">
+                        <!-- Das ist ein Button, er blendet die Einstellungs-UI ein und aus-->
                         <img id="settings_btn" src="img/icons/settings.png" width="60" height="auto" data-open-settings="false" onclick="open_settings(this)">
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält den Usernamen-Input-->
                     <div class="col-lg-6">
+                        <!-- Das ist ein Input, hier kann der User seinen Spielenamen eintragen-->
                         <input id="username_input" value="" onkeyup="set_username(this.value)" placeholder="Username..."\>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row"> 
+                    <!-- Das ist eine Spalte, sie enthält die Schierigkeitseinstellungen-->
                     <div class="col-lg-12 settingsrow">
+                        <!-- Das ist ein Label, es beschreibt dem User was er einstellen kann-->
                         <label for="difficulty">Schwierigkeit:</label>
+                        <!-- Das ist ein Div, es enthält die Buttons umd die Schwierigkeit einzustellen-->
                         <div id="difficulty">
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel in einer einfachen Schwierigkeit zu spielen-->
                             <button class="settings difficultybtns" data-target-active="active" data-difficulty="einfach">Einfach</button>
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel in einer mittleren Schwierigkeit zu spielen-->
                             <button class="settings difficultybtns" data-target-active="disabled" data-difficulty="mittel">Mittel</button>
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel in einer schweren Schwierigkeit zu spielen-->
                             <button class="settings difficultybtns" data-target-active="disabled" data-difficulty="schwer">Schwer</button>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row"> 
+                    <!-- Das ist eine Spalte, sie enthält die Spielhöheeinstellungen-->
                     <div class="col-lg-12 settingsrow">
+                        <!-- Das ist ein Label, es beschreibt dem User was er einstellen kann-->
                         <label for="spielhoehe">Spielhöhe:</label>
+                        <!-- Das ist ein Div, es enthält die Buttons umd die Spielhöhe einzustellen-->
                         <div id="spielhoehe">
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel über die gesamte Spielfläche zu spielen-->
                             <button class="settings spielhoehebtns" data-target-active="active" data-hoehe="ganz">Ganz</button>
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel nur über die niedrigste Spielfläche zu spielen-->
                             <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="niedrig">Niedrig</button>
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel nur über die mittlere Spielfläche zu spielen-->
                             <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="mittel">Mittel</button>
+                            <!-- Das ist ein Button, er ist dazu da, das Spiel nur über die höchste Spielfläche zu spielen-->
                             <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="hoch">Hoch</button>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row" id="startgame_row"> 
+                    <!-- Das ist eine Spalte, sie enthält nichts und ist nur als Platzhalter da-->
                     <div class="col-lg-3">
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält den Start-Button-->
                     <div class="col-lg-6">
+                        <!-- Das ist ein Button, er ist dazu da, das Spiel zu starten-->
                         <button id="startgame_btn" onclick="start_game()">Start</button>
                     </div>
                 </div>
             </div>
+            <!-- Das ist eine Spalte, sie enthält nichts und ist nur als Platzhalter da-->
             <div class="col-lg-1 centerMe">
 
             </div>
+            <!-- Das ist eine Spalte, sie enthält das canvas mit dem der User sieht, in welcher Spielhöhe er spielen wird-->
             <div class="col-sm-2 centerMe ui_div" id="showcase_div">
+                <!-- Das ist ein canvas, es zeigt dem User die Höheneinstellung vom Spiel an-->
                 <canvas id="showcase" width="300" height="400"></canvas>
             </div>
         </div>
+        <!-- Das ist eine Reihe, sie enthält Spalten-->
         <div class="row" id="test_ui">
+            <!-- Das ist eine Spalte, sie enthält nichts und ist nur als Platzhalter da-->
             <div class="col-lg-3">
             </div>
+            <!-- Das ist eine Spalte, sie enthält Testlampen-->
             <div class="col-lg-6" style="padding: 2rem; background-color: rgba(255,255,255,0.9); border-radius: 1.5rem; border: 4px solid rgba(180,180,180,1);">
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row margin-ten">
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                         <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_1" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_1" onclick="press_lamp(this.id)">Press 1</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_2" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_2" onclick="press_lamp(this.id)">Press 2</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_3" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_3" onclick="press_lamp(this.id)">Press 3</button>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row margin-ten">
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_4" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_4" onclick="press_lamp(this.id)">Press 4</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_5" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_5" onclick="press_lamp(this.id)">Press 5</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_6" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_6" onclick="press_lamp(this.id)">Press 6</button>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row margin-ten">
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_7" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_7" onclick="press_lamp(this.id)">Press 7</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_8" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_8" onclick="press_lamp(this.id)">Press 8</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_9" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_9" onclick="press_lamp(this.id)">Press 9</button>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row margin-ten">
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_10" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_10" onclick="press_lamp(this.id)">Press 10</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_11" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_11" onclick="press_lamp(this.id)">Press 11</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_12" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_12" onclick="press_lamp(this.id)">Press 12</button>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Das ist eine Reihe, sie enthält Spalten-->
                 <div class="row margin-ten">
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_13" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_13" onclick="press_lamp(this.id)">Press 13</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_14" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_14" onclick="press_lamp(this.id)">Press 14</button>
                             </div>
                         </div>
                     </div>
+                    <!-- Das ist eine Spalte, sie enthält Testlampen-->
                     <div class="col-lg-4">
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält eine Testlampe-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Bild einer Testlampe-->
                                 <img id="testlampe_15" src="img/model/lampe_0.png" widht="30" height="auto">
                             </div>
                         </div>
+                        <!-- Das ist eine Reihe, sie enthält Spalten-->
                         <div class="row">
+                            <!-- Das ist eine Spalte, sie enthält einen Button um die Testlampe zu testen-->
                             <div class="col-lg-12 flex-mid">
+                                <!-- Das ist ein Button um die Testlampe zu testen-->
                                 <button class="test_btns" id="press_15" onclick="press_lamp(this.id)">Press 15</button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- Das ist eine Spalte, sie enthält nichts und ist nur als Platzhalter da-->
             <div class="col-lg-2">
             </div>
         </div>
     </div>
+    <!-- Das ist ein Button, er dient dazu, die Test-UI an und auszuschalten-->
     <button id="test_btn" data-open-test="false" onclick="open_test(this)">Test</button>
+    <!-- Das ist eib fetter Text, er dient als Header um dem User den Namen des Spiels anzuzeigen-->
     <b id="header">Hampelmann</b>
 </body>
 </html>
