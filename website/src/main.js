@@ -1,3 +1,10 @@
+var showCase;
+var fpsInterval;
+var gameviewTimer;
+var gameviewThen;
+var gameView;
+var staticLoaded = 0;
+var staticNum = 4;
 
 const SETTINGS = {
     username : "",
@@ -5,14 +12,12 @@ const SETTINGS = {
     gamearea : "ganz"
 }
 
+
 window.onload = () => {
-    settingBtns = document.getElementsByClassName("settings");
+    var settingBtns = document.getElementsByClassName("settings");
     for(i = 0; i < settingBtns.length; i++) {
         settingBtns[i].addEventListener("click",change_setting);
     }
-
-    c.width = "300px";
-    c.height = "400px";
 
     if ("WebSocket" in window){
         websocket = true;
@@ -20,12 +25,77 @@ window.onload = () => {
         // no web socket support
         websocket = false;
     }
-    
-    var msg = { event: 'newClient', };
+    var msg = { event: 'newClient' };
     ws_send(msg);
 
-    img_preloader();
-    change_showcase("ganz");
+
+    var showcaseCanvas = document.getElementById("showcase");
+    showcaseCanvas.width = "300";
+    showcaseCanvas.height = "400";
+
+    showCase = new Showcase({
+        canvas : showcaseCanvas,
+    });
+
+    fpsInterval = 1000 / 60;
+    gameviewTimer = 0;
+    gameviewThen = Date.now();
+
+    showCase.change_area("full");
+    showcase_loop();
+
+    var gameviewCanvas = document.getElementById("gameView");
+    gameviewCanvas.width = window.innerWidth;
+    gameviewCanvas.height = window.innerHeight;
+
+    var staticFrames = preload_staticImages();
+
+    for(var i = 0; i < Object.keys(staticFrames).length; i++) {
+        staticFrames[i].onload = () => {
+            staticLoaded++;
+            console.log(staticLoaded);
+            if (staticLoaded == staticNum) {
+                gameView = new Gameview({
+                    canvas : gameviewCanvas,
+                    status : "static",
+                    staticFrames : staticFrames
+                });
+                gameView_loop();
+            }
+        }
+    }
+    
+}
+
+
+function preload_staticImages() {
+    var staticFrames = {};
+    for(var i = 0; i < 4; i++) {
+        var static_img = new Image();
+        static_img.src = "img/background/background_"+i+".png";
+        staticFrames[i] = static_img;
+    }
+
+    return staticFrames;
+}
+
+function showcase_loop() {
+    showCase.draw();
+    requestAnimationFrame(showcase_loop);
+}
+
+function gameView_loop() {
+    var gameviewNow = Date.now();
+    var elapsed = gameviewNow - gameviewThen;
+
+    if(elapsed > fpsInterval) {
+        gameView.update();
+
+        gameView.draw();
+
+        gameviewThen = Date.now();
+    }
+    requestAnimationFrame(gameView_loop);
 }
 
 function open_settings(btn) {
@@ -52,6 +122,7 @@ function open_settings(btn) {
         return;
     }
 }
+
 function open_test(btn) {
     var open = btn.dataset.openTest;
 
@@ -83,7 +154,7 @@ function change_setting(e) {
     if(btn.className.replace("settings ","") == "spielhoehebtns") {
         hoehe = btn.dataset.hoehe;
         set_gamearea(hoehe);
-        change_showcase(hoehe);
+        showCase.change_area(hoehe);
     }
     else {
         difficulty = btn.dataset.difficulty;
@@ -91,20 +162,6 @@ function change_setting(e) {
     }
 }
 
-function img_preloader() {
-    SHOWCASE.ganz.image = create_img("img/model/ganz.png","base_ganz");
-    SHOWCASE.niedrig.image = create_img("img/model/niedrig.png","base_niedrig");
-    SHOWCASE.mittel.image= create_img("img/model/mittel.png","base_mittel");
-    SHOWCASE.hoch.image = create_img("img/model/hoch.png","base_hoch");
-
-    LAMPS_STATE[0] = create_img("img/model/lampe_0.png","lampe_0");
-    LAMPS_STATE[1] = create_img("img/model/lampe_1.png","lampe_1");
-    LAMPS_STATE[2] = create_img("img/model/lampe_2.png","lampe_2");
-    LAMPS_STATE[3] = create_img("img/model/lampe_3.png","lampe_3");
-    LAMPS_STATE[4] = create_img("img/model/lampe_4.png","lampe_4");
-    LAMPS_STATE[5] = create_img("img/model/lampe_5.png","lampe_5");
-
-}
 
 function create_img(src,id) {
     var img = document.createElement("img");
@@ -137,4 +194,17 @@ function start_game() {
     console.log(SETTINGS);
 }
 
+function getReady() {
+    var ui = document.getElementById("main_container");
+    animate_start(ui,true);
+}
 
+function animate_start(div, hide) {
+    if(hide) {
+        div.dataset.hideMe = "true"
+        setTimeout(readySetGo,100);
+    }
+    else {
+        div.dataset.hideMe = "false"
+    }
+}
