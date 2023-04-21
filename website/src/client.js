@@ -38,6 +38,9 @@ function open_ws(msg){
         console.log(received_msg);
         msg = JSON.parse(evt.data)
 
+        if(msg["event"] == "rankingData"){
+          set_ranking_data(msg.data);
+        }
         if(msg["event"] == "testConfirm"){
           lampe_anschalten(msg.data.lampId);
         }

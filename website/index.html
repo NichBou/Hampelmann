@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles/main.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/web-socket-js/1.0.0/web_socket.min.js"></script>
     <script src="src/audio.js"></script>
+    <script src="src/ranking.js"></script>
     <script src="src/client.js"></script>
     <script src="src/img.js"></script>
     <script src="src/gameView.js"></script>
@@ -23,7 +24,20 @@
         <b id="header">Hampelmann</b>
         <button id="test_btn" data-open-test="false" onclick="open_test(this)">Test</button>
         <div class="row" id="main_ui">
-            <div class="col-lg-4 centerMe">
+            <div class="col-lg-1 centerMe">
+
+            </div>
+            <div class="col-lg-2 centerMe" id="ranking_div">
+                <div class="row">
+                    <div class="col-lg-12 centerMe">
+                        <b class="ranking_header">Ranking:</b>
+                    </div>
+                </div>
+                <div id="ranking_ausgabe">
+                </div>
+            </div>
+            <div class="col-lg-1 centerMe">
+
             </div>
             <div class="col-lg-4 centerMe ui_div">
                 <div class="row"> 
@@ -36,11 +50,10 @@
                 </div>
                 <div class="row"> 
                     <div class="col-lg-12 settingsrow">
-                        <label for="difficulty">Schwierigkeit:</label>
+                        <label for="difficulty">Spiellänge:</label>
                         <div id="difficulty">
-                            <button class="settings difficultybtns" data-target-active="active" data-difficulty="einfach">Einfach</button>
-                            <button class="settings difficultybtns" data-target-active="disabled" data-difficulty="mittel">Mittel</button>
-                            <button class="settings difficultybtns" data-target-active="disabled" data-difficulty="schwer">Schwer</button>
+                            <button class="settings gamelengthbtns" data-target-active="active" data-length="30000">Kurz (30 sec)</button>
+                            <button class="settings gamelengthbtns" data-target-active="disabled" data-length="60000">Lang (1 min)</button>
                         </div>
                     </div>
                 </div>

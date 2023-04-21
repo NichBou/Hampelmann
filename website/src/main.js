@@ -7,10 +7,11 @@ var audioLoader;
 var staticLoaded = 0;
 var staticNum = 4;
 var readyFrames;
+var rankingData;
 
 const SETTINGS = {
     username : "",
-    difficulty : "easy",
+    length : "30000",
     gamearea : "full"
 }
 
@@ -63,7 +64,8 @@ window.onload = () => {
                     canvas : gameviewCanvas,
                     status : "static",
                     staticFrames : staticFrames,
-                    readyFrames : readyFrames
+                    readyFrames : readyFrames,
+                    gameLength : parseInt(SETTINGS.length)
                 });
                 gameView_loop();
             }
@@ -72,6 +74,9 @@ window.onload = () => {
     
 }
 
+function set_ranking_data(data) {
+    rankingData = new RankingData(data);
+}
 
 function preload_staticImages() {
     var staticFrames = {};
@@ -115,6 +120,14 @@ function gameView_loop() {
     if(elapsed > fpsInterval) {
         gameView.update();
 
+        if(Math.random() >= 0.9) {
+            gameView.set_score(parseInt(gameView.live.text.score.text) + 1);
+        }
+
+        if(gameView.timeLeft <= 0) {
+            gameOver();
+            return;
+        }
         gameView.draw();
 
         gameviewThen = Date.now();
@@ -132,6 +145,7 @@ function open_settings(btn) {
             settingsrows[i].style.display = "none";
         }
         document.getElementById("showcase_div").style.display = "none";
+        document.getElementById("ranking_div").style.opacity = "0";
         btn.dataset.openSettings = "false";
         return;
     }
@@ -140,6 +154,7 @@ function open_settings(btn) {
             settingsrows[i].style.display = "block";
         }
         document.getElementById("showcase_div").style.display = "block";
+        document.getElementById("ranking_div").style.opacity = "1";
         btn.dataset.openSettings = "true";
         return;
     }
@@ -179,8 +194,8 @@ function change_setting(e) {
         showCase.change_area(hoehe);
     }
     else {
-        difficulty = btn.dataset.difficulty;
-        set_difficulty(difficulty);
+        length = btn.dataset.length;
+        set_length(length);
     }
 }
 
@@ -188,8 +203,8 @@ function change_setting(e) {
 function set_username(username) {
     SETTINGS["username"] = username;
 }
-function set_difficulty(difficulty) {
-    SETTINGS["difficulty"] = difficulty;
+function set_length(length) {
+    SETTINGS["length"] = length;
 }
 function set_gamearea(gamearea) {
     SETTINGS["gamearea"] = gamearea;

@@ -1,10 +1,10 @@
 TESTING = False
 
 import json
-import board
+# import board
 from threading import Thread, Event
-from modules.tools.NeoPixelTools import NeoPixelManager
-from modules.tools.MCP3008Tools import MCP3008Manager
+# from modules.tools.NeoPixelTools import NeoPixelManager
+# from modules.tools.MCP3008Tools import MCP3008Manager
 import websocket
 from random import randint, choice, shuffle
 from time import sleep, time
@@ -13,15 +13,15 @@ import asyncio
 class Game:
     
     def __init__(self):
-        self.config = self.read_config() 
-        #self.colors = self.read_colors()
+        # self.config = self.read_config() 
+        # #self.colors = self.read_colors()
         
-        self.game_is_running = False
-        self.sensor_array = []
-        self.remaining_sensors = []
+        # self.game_is_running = False
+        # self.sensor_array = []
+        # self.remaining_sensors = []
 
-        self.neopixel_manager = NeoPixelManager()
-        self.mcp_manager = MCP3008Manager()
+        # self.neopixel_manager = NeoPixelManager()
+        # self.mcp_manager = MCP3008Manager()
         
         self.start_webserver()
         
@@ -35,7 +35,7 @@ class Game:
     def subscribe_to_score(self, func):
         self.score_sub = func
 
-    def start_game(self, size, username, web_instance):
+    def start_game(self, size, username, length, web_instance):
         if self.game_is_running:
             return
         
@@ -53,7 +53,7 @@ class Game:
         t.start()
         
         # Wait until game is over
-        sleep(30)
+        sleep(int(length) / 1000)
         
         # Clear running flag once the game is finished
         running.clear()
@@ -69,15 +69,15 @@ class Game:
         
         # save achieved score to scoreboard
         
-        print(str(size) + "   " + str(username) + "  " + str(result[0]))
+        with open("scoreboard.json", "r") as infile:
+            data = infile.read().rstrip()
+            if (data == ""): data = "[]"
+            json_array = json.loads(data)
         
-        with open("scoreboard.json", "r") as openfile:
-            json_object = json.load(openfile)
-        
-        json_object.append({"username": username, "score": result[0], "size": size})
+        json_array.append({"username": username, "score": result[0], "size": size, "length": int(length)})
         
         with open("scoreboard.json", "w") as outfile:
-            outfile.write(json_object)
+            json.dump(json_array, outfile)
         
     
     def game_thread(self, running, result, size, web_instance):

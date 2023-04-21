@@ -1,12 +1,15 @@
 
 class Gameview {
 
-    constructor({canvas,status,staticFrames,readyFrames}) {
+    constructor({canvas,status,staticFrames,readyFrames,gameLength}) {
         this.c = canvas;
         this.ctx = this.c.getContext("2d");
         this.width = this.c.width;
         this.height = this.c.height;
         this.timer = 0;
+        this.startTime;
+        this.gameLength = gameLength;
+        this.timeLeft = gameLength;
         this.status = status;
         this.ctx.textAlign = "center";
 
@@ -29,14 +32,21 @@ class Gameview {
                     text : "test",
                     x : this.width / 2,
                     y : this.height / 4,
-                    font : "bold 100px Arial",
+                    font : "bold 120px Arial",
                     fillStyle : "white"
                 },
                 score : {
                     text : "0",
                     x : this.width / 2,
-                    y : this.height / 2+90,
-                    font : "bold 180px Arial",
+                    y : this.height / 2 + 130,
+                    font : "bold 360px Arial",
+                    fillStyle : "white"
+                },
+                timer : {
+                    text : this.millisecondsToMinutesAndSeconds(gameLength),
+                    x : this.width / 2,
+                    y : this.height / 2 + this.height / 3,
+                    font : "bold 90px Arial",
                     fillStyle : "white"
                 }
             }
@@ -48,6 +58,9 @@ class Gameview {
         console.log(this);
     }
 
+    set_timer(time) {
+        this.live.text.timer.text = time;
+    }
     
     set_playername(name) {
         this.live.text.playerName.text = name;
@@ -98,6 +111,7 @@ class Gameview {
             }
             else {
                 this.set_status("live");
+                this.startTime = Date.now();
                 var msg = create_msg("startGame",SETTINGS);
                 ws_send(msg);
                 return;
@@ -107,9 +121,18 @@ class Gameview {
         this.ready.timer++;
     }
 
+    millisecondsToMinutesAndSeconds(millis) {
+        var minutes = Math.floor(millis / 60000);
+        var seconds = ((millis % 60000) / 1000).toFixed(0);
+        return minutes + ":" + (seconds < 10 ? '0' : '') + seconds;
+    }
 
     update_live() {
+        var now = Date.now();
+        var timePassed = now - this.startTime;
+        this.timeLeft = this.gameLength - timePassed;
 
+        this.set_timer(this.millisecondsToMinutesAndSeconds(this.timeLeft));
     }
 
     draw() {

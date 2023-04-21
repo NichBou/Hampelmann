@@ -46,8 +46,13 @@ class MyWebSocket(tornado.websocket.WebSocketHandler):
             self.send_event_data('{"event": "confirmStart"}')
             
         elif msg["event"] == "startGame":
-            self.game_instance.start_game(msg["data"]["gamearea"], msg["data"]["username"], self)
-            
+            self.game_instance.start_game(msg["data"]["gamearea"], msg["data"]["username"], msg["data"]["length"], self)
+        
+        if (msg["event"] == "newClient"):
+            with open("scoreboard.json", "r") as infile:
+                data = infile.read().rstrip()
+                if (data == ""): data = "[]"
+            self.send_event_data('{"event": "rankingData", "data": ' + str(data) + '}')
     
     def send_event_data(self, data):
         for c in MyWebSocket.clients:
