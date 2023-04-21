@@ -1,36 +1,63 @@
 
 class Gameview {
 
-    constructor({canvas,status,staticFrames}) {
+    constructor({canvas,status,staticFrames,readyFrames}) {
         this.c = canvas;
         this.ctx = this.c.getContext("2d");
         this.width = this.c.width;
         this.height = this.c.height;
         this.timer = 0;
-        this.ctx.textAlign = "center";
         this.status = status;
+        this.ctx.textAlign = "center";
 
         this.static = {
             currentFrame : 0,
             frames : staticFrames,
             timer : 0,
-            frameChange : 50
+            frameChange : 30
         }
 
         this.ready = {
-            text : 3,
-            fontSize : 3,
-            x : this.width / 2,
-            y : this.height / 2,
+            currentFrame : 3,
+            frames : readyFrames,
             timer : 0,
-            phase : 1
+        }
+
+        this.live = {
+            text : {
+                playerName : {
+                    text : "test",
+                    x : this.width / 2,
+                    y : this.height / 4,
+                    font : "bold 100px Arial",
+                    fillStyle : "white"
+                },
+                score : {
+                    text : "0",
+                    x : this.width / 2,
+                    y : this.height / 2+90,
+                    font : "bold 180px Arial",
+                    fillStyle : "white"
+                }
+            }
+            
+            
         }
 
         this.draw_static();
         console.log(this);
     }
 
-    update_status(status) {
+    
+    set_playername(name) {
+        this.live.text.playerName.text = name;
+    }
+
+    set_score(score) {
+        this.live.text.score.text = score;
+    }
+
+    set_status(status) {
         this.status = status;
     }
 
@@ -40,7 +67,11 @@ class Gameview {
                 this.update_static();
                 break;
             case "ready":
+                this.update_static();
                 this.update_ready();
+                break;
+            case "live":
+                this.update_live();
                 break;
         }
     }
@@ -59,42 +90,36 @@ class Gameview {
     }
 
     update_ready() {
-        if(this.ready.timer == 60) {
-            this.ready.phase++;
-            this.ready.x = this.width / 2;
-            this.ready.y = this.height / 2;
-            this.ready.timer = 0;
-            if(this.phase == 1) {
-                this.ready.text = 3;
-            }
-            else if(this.phase == 2) {
-                this.ready.text = 2;
-            }
-            else if(this.phase == 3) {
-                this.ready.text = 1;
+        if(this.ready.timer == 12) {
+            if(this.ready.currentFrame > 1) {
+                this.ready.currentFrame--;
+                var msg = create_msg("readyUp",this.ready.currentFrame);
+                ws_send(msg);
             }
             else {
-                this.status = "goLive";
-                this.ready.text = 3;
-                this.ready.phase = 1;
-                return
+                this.set_status("live");
+                var msg = create_msg("startGame",SETTINGS);
+                ws_send(msg);
+                return;
             }
+            this.ready.timer = 0;
         }
-        else {
-            this.ready.fontSize += 0.2;
-            this.ctx.font = this.ready.fontSize+"px arial";
-        }
-
         this.ready.timer++;
     }
 
+
+    update_live() {
+
+    }
+
     draw() {
+        this.ctx.clearRect(0,0,this.width, this.height);
         switch(this.status) {
             case "static":
                 this.draw_static();
                 break;
-            case "ready":
-                this.draw_ready();
+            case "live":
+                this.draw_live();
                 break;
         }
     }
@@ -103,53 +128,13 @@ class Gameview {
         this.ctx.drawImage(this.static.frames[this.static.currentFrame], 0, 0, this.width, this.height);
     }
 
-    draw_ready() {
-        this.ctx.fillText(this.ready.text, this.ready.x, this.ready.y);
+    draw_live() {
+        for(var el in this.live.text) {
+            this.ctx.fillStyle = this.live.text[el].fillStyle;
+            this.ctx.font = this.live.text[el].font;
+            this.ctx.fillText(this.live.text[el].text, this.live.text[el].x, this.live.text[el].y);
+        }
     }
 }
 
 
-
-
-
-function readySetGo() {
-    var container = document.getElementById("main_container");
-    var containerPos = container.getBoundingClientRect();
-    document.getElementById("test_btn").style.display = "none";
-    // document.getElementById("header").style.display = "none";
-
-    var leftPos = containerPos.left;
-    var topPos = containerPos.top;
-    var scale = 1.01;
-    var opaq = 1;
-
-    container.style.position = "absolute";
-
-    var loop = () => {
-        console.log("xd");
-        leftPos -= 6;
-        topPos -= 22;
-        scale += 1;
-        opaq -= 1/70;
-
-        container.style.transform = "scale("+scale+")";
-        container.style.top = topPos+"px";
-        container.style.left = leftPos+"px";
-        container.style.opacity = opaq;
-
-        if(scale <= 70) {
-            requestAnimationFrame(loop);
-        }
-        else {
-            container.style.transform = null;
-            container.style.left = null;
-            container.style.top = null;
-            container.style.height = "969px";
-            container.style.position = "relative";
-            container.style.opacity = "1";
-            container.style.display = "none";
-        }
-    }
-    requestAnimationFrame(loop);
-    
-}

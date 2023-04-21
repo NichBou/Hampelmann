@@ -3,11 +3,12 @@ import board
 import digitalio
 import adafruit_mcp3xxx.mcp3008 as mcp
 from adafruit_mcp3xxx.analog_in import AnalogIn
+from time import sleep
 
 class MCP3008Manager:
     def __init__(self):
         spi = busio.SPI(board.SCLK, MISO=board.MISO, MOSI=board.MOSI)
-        cs0 = digitalio.DigitalInOut(board.CE0)
+        cs0 = digitalio.DigitalInOut(board.D20)
         cs1 = digitalio.DigitalInOut(board.CE1)
 
         mcp1 = mcp.MCP3008(spi_bus=spi, cs=cs0)
@@ -35,7 +36,3 @@ class MCP3008Manager:
     
     def read_value(self, i):
         return self.channels[i].value
-
-        
-
-

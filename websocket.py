@@ -5,6 +5,7 @@ import tornado.web
 import tornado.wsgi
 import tornado.websocket
 import json
+import asyncio
 
 define('port', type=int, default=8888)
 
@@ -20,6 +21,9 @@ class clientJS(tornado.web.RequestHandler):
 
 class MyWebSocket(tornado.websocket.WebSocketHandler):
     clients = []
+    
+    def initialize(self, game_instance):
+        self.game_instance = game_instance
 
     def check_origin(self, origin):
         return True
@@ -30,40 +34,46 @@ class MyWebSocket(tornado.websocket.WebSocketHandler):
         print ("\nWebSocket opened")
 
     def on_message(self, message):
-        print ("msg recevied", message)
-        msg = json.loads(message) # todo: safety?
-
-        if msg["event"] == "activateLamp":
-            lampID = msg["data"]["lampId"]
-            newmsg = {"event" : "testConfirm","data" : {"lampId" : lampID}}
-            parsed = json.dumps(newmsg)
-            
-            # send other clients this message
-            for c in MyWebSocket.clients:
-                c.write_message(parsed)
+        msg = json.loads(message)
+        
+        print(message)
+        
+        # (and msg["data"] == 2) works but is not a fix for the weird front end behaviour
+        if msg["event"] == "readyUp" and msg["data"] == 2:
+            self.game_instance.ready_up()
+        
         if msg["event"] == "callForStart":
+            self.send_event_data('{"event": "confirmStart"}')
             
-            newmsg = {"event" : "confirmStart"}
-            parsed = json.dumps(newmsg)
+        elif msg["event"] == "startGame":
+            self.game_instance.start_game(msg["data"]["gamearea"], msg["data"]["username"], self)
             
-            # send other clients this message
-            for c in MyWebSocket.clients:
-                c.write_message(parsed)
+    
+    def send_event_data(self, data):
+        for c in MyWebSocket.clients:
+            c.write_message(data)
+    
+    def send_score(self, score):
+        self.send_event_data('{"event": "updateScore", "data": ' + str(score) + '}')
 
     def on_close(self):
         print ("WebSocket closed")
         # clients must be accessed through class object!!!
         MyWebSocket.clients.remove(self)
 
-def main():
+def start(instance):
     tornado_app = tornado.web.Application([
       ('/', HelloHandler),
-      ('/websocket', MyWebSocket),
+      ('/websocket', MyWebSocket, dict(game_instance=instance)),
       ('/client.js', clientJS),
       ])
+    
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    
     server = tornado.httpserver.HTTPServer(tornado_app)
     server.listen(options.port)
     tornado.ioloop.IOLoop.instance().start()
 
-if __name__ == "__main__":
-    main()
+def stop():
+    tornado.ioloop.IOLoop.instance().stop()

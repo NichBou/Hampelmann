@@ -91,14 +91,14 @@ body {
     opacity: 1;
     transition: 500ms all;
 }
-#main_ui[data-hide-me="true"] {
+#main_container[data-hide-me="true"] {
     opacity: 0;
 }
-#main_ui[data-hide-me="false"] {
+#main_container[data-hide-me="false"] {
     opacity: 1;
 }
 .ui_div {
-    margin-top: 25rem;
+    margin-top: 20rem;
     padding: 2rem;
     background-color: rgba(255,255,255,0.9);
     border-radius: 1.5rem;
@@ -137,6 +137,7 @@ body {
     padding-left: 0px !important;
     padding-right: 0px !important;
     padding: 0rem !important;
+    max-height: 430px;
 }
 
 #test_ui {

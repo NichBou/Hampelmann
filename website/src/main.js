@@ -3,13 +3,15 @@ var fpsInterval;
 var gameviewTimer;
 var gameviewThen;
 var gameView;
+var audioLoader;
 var staticLoaded = 0;
 var staticNum = 4;
+var readyFrames;
 
 const SETTINGS = {
     username : "",
     difficulty : "easy",
-    gamearea : "ganz"
+    gamearea : "full"
 }
 
 
@@ -28,6 +30,7 @@ window.onload = () => {
     var msg = { event: 'newClient' };
     ws_send(msg);
 
+    audioLoader = new Audioloader();
 
     var showcaseCanvas = document.getElementById("showcase");
     showcaseCanvas.width = "300";
@@ -37,7 +40,7 @@ window.onload = () => {
         canvas : showcaseCanvas,
     });
 
-    fpsInterval = 1000 / 60;
+    fpsInterval = 1000 / 12;
     gameviewTimer = 0;
     gameviewThen = Date.now();
 
@@ -50,15 +53,17 @@ window.onload = () => {
 
     var staticFrames = preload_staticImages();
 
+    var readyFrames = preload_readyupImages();
+
     for(var i = 0; i < Object.keys(staticFrames).length; i++) {
         staticFrames[i].onload = () => {
             staticLoaded++;
-            console.log(staticLoaded);
             if (staticLoaded == staticNum) {
                 gameView = new Gameview({
                     canvas : gameviewCanvas,
                     status : "static",
-                    staticFrames : staticFrames
+                    staticFrames : staticFrames,
+                    readyFrames : readyFrames
                 });
                 gameView_loop();
             }
@@ -79,9 +84,28 @@ function preload_staticImages() {
     return staticFrames;
 }
 
+function preload_readyupImages() {
+    var readyFrames = {};
+    for(var i = 1; i <= 3; i++) {
+        var ready_img = new Image();
+        ready_img.src = "img/readyup/"+i+".png";
+        readyFrames[i] = ready_img;
+    }
+
+    return readyFrames;
+}
+
 function showcase_loop() {
     showCase.draw();
-    requestAnimationFrame(showcase_loop);
+
+    if(typeof gameView === 'undefined'){
+        requestAnimationFrame(showcase_loop);
+    }
+    else {
+        if(gameView.status == "static"){
+            requestAnimationFrame(showcase_loop);
+        }  
+    }
 }
 
 function gameView_loop() {
@@ -108,7 +132,6 @@ function open_settings(btn) {
             settingsrows[i].style.display = "none";
         }
         document.getElementById("showcase_div").style.display = "none";
-        document.getElementById("startgame_row").style.display = "flex";
         btn.dataset.openSettings = "false";
         return;
     }
@@ -117,7 +140,6 @@ function open_settings(btn) {
             settingsrows[i].style.display = "block";
         }
         document.getElementById("showcase_div").style.display = "block";
-        document.getElementById("startgame_row").style.display = "none";
         btn.dataset.openSettings = "true";
         return;
     }
@@ -163,16 +185,6 @@ function change_setting(e) {
 }
 
 
-function create_img(src,id) {
-    var img = document.createElement("img");
-    img.setAttribute("style","display:none");
-    img.setAttribute("id",id);
-    img.setAttribute("src",src);
-    document.body.appendChild(img);
-
-    return img;
-}
-
 function set_username(username) {
     SETTINGS["username"] = username;
 }
@@ -189,22 +201,18 @@ function start_game() {
         return false;
     }
 
-    msg = create_msg("callForStart",SETTINGS);
+    gameView.set_playername(SETTINGS["username"]);
+    msg = create_msg("callForStart","true");
     ws_send(msg);
     console.log(SETTINGS);
 }
 
 function getReady() {
     var ui = document.getElementById("main_container");
-    animate_start(ui,true);
+    ui.dataset.hideMe = "true";
+    gameView.set_status("ready");
 }
 
-function animate_start(div, hide) {
-    if(hide) {
-        div.dataset.hideMe = "true"
-        setTimeout(readySetGo,100);
-    }
-    else {
-        div.dataset.hideMe = "false"
-    }
+function playSound(name) {
+    audioLoader.sound[name].cloneNode(true).play();
 }

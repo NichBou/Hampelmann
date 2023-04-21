@@ -1,4 +1,5 @@
 
+
 function create_msg(eventType, dataSet) {
   return {
     event : eventType,
@@ -34,7 +35,7 @@ function open_ws(msg){
 
     ws.onmessage = function (evt){
         var received_msg = evt.data;
-        console.log(evt.data);
+        console.log(received_msg);
         msg = JSON.parse(evt.data)
 
         if(msg["event"] == "testConfirm"){
@@ -42,6 +43,11 @@ function open_ws(msg){
         }
         if(msg["event"] == "confirmStart"){
           getReady();
+          playSound("racestart");
+        }
+        if(msg["event"] == "updateScore"){
+          gameView.set_score(msg["data"]);
+          playSound("coin");
         }
     };
 
