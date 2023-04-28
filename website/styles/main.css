@@ -104,25 +104,62 @@ body {
     border-radius: 1.5rem;
     border: 4px solid rgba(180,180,180,1);
 }
+#placeHolder {
+    flex: 25%;
+    max-width: 25%;
+}
 #ranking_div {
-    opacity: 0;
+    display: none;
+    max-height: 430px;
     margin-top: 20rem;
     padding: 1rem;
-    background-color: rgba(255,255,255,0.3);
+    background-color: rgba(255,255,255,0.9);
     border-radius: 1.5rem;
-    border: 4px solid rgba(180,180,180,0.6);
+    border: 4px solid rgba(180,180,180,1);
 }
 .ranking_header {
     font-size: 24px;
-    color: white;
+    color: #a06389;
 }
 #ranking_ausgabe {
     margin-top: 15px;
-    max-height: 90%;
-    overflow-y : scroll;
+    height: 90%;
     width: 100%;
-    background-color: green;
 }
+.scoreTable {
+    width: 100%;
+    font-size: 18px;
+}
+.scoreTable tr {
+    width: 100%;
+}
+.scoreThead {
+    width: 100%;
+}
+.scoreTbody {
+    width: 100%;
+}
+.nameTh {
+    border-collapse: collapse;
+    width: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+.scoreTh {
+    border-collapse: collapse;
+    width: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+.nameTd {
+    border-collapse: collapse;
+    width: 50%;
+}
+.scoreTd {
+    border-collapse: collapse;
+    width: 50%;
+}
+
 #showcase {
     margin-top: 5%;
     width: 300px;
@@ -191,3 +228,6 @@ body {
     border: 4px solid #a06389; 
     background-color: #cb7ca2;
 }
+
+
+

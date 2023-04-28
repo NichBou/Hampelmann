@@ -24,7 +24,7 @@
         <b id="header">Hampelmann</b>
         <button id="test_btn" data-open-test="false" onclick="open_test(this)">Test</button>
         <div class="row" id="main_ui">
-            <div class="col-lg-1 centerMe">
+            <div class="col-lg-1 centerMe" id="placeHolder">
 
             </div>
             <div class="col-lg-2 centerMe" id="ranking_div">
@@ -52,8 +52,10 @@
                     <div class="col-lg-12 settingsrow">
                         <label for="difficulty">Spiellänge:</label>
                         <div id="difficulty">
-                            <button class="settings gamelengthbtns" data-target-active="active" data-length="30000">Kurz (30 sec)</button>
-                            <button class="settings gamelengthbtns" data-target-active="disabled" data-length="60000">Lang (1 min)</button>
+                            <button class="settings gamelengthbtns" data-target-active="active" data-length="20000">20 s</button>
+                            <button class="settings gamelengthbtns" data-target-active="disabled" data-length="40000">40 s</button>
+                            <button class="settings gamelengthbtns" data-target-active="disabled" data-length="60000">60 s</button>
+                            <button class="settings gamelengthbtns" data-target-active="disabled" data-length="90000">90 s</button>
                         </div>
                     </div>
                 </div>
@@ -61,10 +63,10 @@
                     <div class="col-lg-12 settingsrow">
                         <label for="spielhoehe">Spielhöhe:</label>
                         <div id="spielhoehe">
-                            <button class="settings spielhoehebtns" data-target-active="active" data-hoehe="full">Ganz</button>
-                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="low">Niedrig</button>
-                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="mid">Mittel</button>
-                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="high">Hoch</button>
+                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="low">1,10m</button>
+                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="high">1,50m</button>
+                            <button class="settings spielhoehebtns" data-target-active="active" data-hoehe="full">2,00m</button>
+                            <button class="settings spielhoehebtns" data-target-active="disabled" data-hoehe="middle">sym</button>
                         </div>
                     </div>
                 </div>

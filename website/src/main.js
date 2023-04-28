@@ -11,10 +11,26 @@ var rankingData;
 
 const SETTINGS = {
     username : "",
-    length : "30000",
-    gamearea : "full"
+    length : "20000",
+    gamearea : "short"
 }
 
+// window.oncontextmenu = (e) => {
+//     e.preventDefault();
+//     e.target.click();
+// }
+// window.mousedown = (e) => {
+//     if(e.which == 2) {
+//         e.preventDefault();
+//         e.target.click();
+//     }
+// }
+
+// window.mouseup = (e) => {
+//     if(e.which == 2) {
+//         e.preventDefault();
+//     }
+// }
 
 window.onload = () => {
     var settingBtns = document.getElementsByClassName("settings");
@@ -76,6 +92,7 @@ window.onload = () => {
 
 function set_ranking_data(data) {
     rankingData = new RankingData(data);
+    document.getElementById("ranking_ausgabe").appendChild(rankingData.table);
 }
 
 function preload_staticImages() {
@@ -138,14 +155,15 @@ function gameView_loop() {
 function open_settings(btn) {
     var open = btn.dataset.openSettings;
     var settingsrows = document.getElementsByClassName("settingsrow");
-    console.log(settingsrows);
 
     if(open == "true") {
         for(var i = 0; i < settingsrows.length; i++) {
             settingsrows[i].style.display = "none";
         }
         document.getElementById("showcase_div").style.display = "none";
-        document.getElementById("ranking_div").style.opacity = "0";
+        document.getElementById("ranking_div").style.display = "none";
+        document.getElementById("placeHolder").style.flex = "25%";
+        document.getElementById("placeHolder").style.maxWidth = "25%";
         btn.dataset.openSettings = "false";
         return;
     }
@@ -154,7 +172,9 @@ function open_settings(btn) {
             settingsrows[i].style.display = "block";
         }
         document.getElementById("showcase_div").style.display = "block";
-        document.getElementById("ranking_div").style.opacity = "1";
+        document.getElementById("ranking_div").style.display = "block";
+        document.getElementById("placeHolder").style.flex = "8.333333%";
+        document.getElementById("placeHolder").style.maxWidth = "8.333333%";
         btn.dataset.openSettings = "true";
         return;
     }
