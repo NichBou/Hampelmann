@@ -12,7 +12,7 @@ var rankingData;
 const SETTINGS = {
     username : "",
     length : "20000",
-    gamearea : "short"
+    gamearea : "full"
 }
 
 // window.oncontextmenu = (e) => {
