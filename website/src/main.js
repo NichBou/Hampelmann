@@ -9,7 +9,7 @@ var staticNum = 4;
 var readyFrames;
 var rankingData;
 
-const SETTINGS = {
+var SETTINGS = {
     username : "",
     length : "20000",
     gamearea : "full"
@@ -32,7 +32,11 @@ const SETTINGS = {
 //     }
 // }
 
+window.addEventListener("keydown", keyHandler);
+
 window.onload = () => {
+    document.getElementById("username_input").focus();
+
     var settingBtns = document.getElementsByClassName("settings");
     for(i = 0; i < settingBtns.length; i++) {
         settingBtns[i].addEventListener("click",change_setting);
@@ -81,7 +85,8 @@ window.onload = () => {
                     status : "static",
                     staticFrames : staticFrames,
                     readyFrames : readyFrames,
-                    gameLength : parseInt(SETTINGS.length)
+                    gameLength : parseInt(SETTINGS.length),
+                    settings : SETTINGS
                 });
                 gameView_loop();
             }
@@ -90,9 +95,41 @@ window.onload = () => {
     
 }
 
+function keyHandler(e) {
+    if(gameView.status != "static") {
+        return false;
+    }
+
+    const settingsBtns = {
+        2 : document.querySelectorAll('[data-hoehe~="low"]')[0],
+        3 : document.querySelectorAll('[data-hoehe~="high"]')[0],
+        4 : document.querySelectorAll('[data-hoehe~="full"]')[0],
+        5 : document.querySelectorAll('[data-hoehe~="mid"]')[0],
+        7 : document.querySelectorAll('[data-length~="20000"]')[0],
+        8 : document.querySelectorAll('[data-length~="40000"]')[0],
+        9 : document.querySelectorAll('[data-length~="60000"]')[0],
+        0 : document.querySelectorAll('[data-length~="90000"]')[0],
+        "ArrowDown" : document.getElementById("settings_btn"),
+        "ArrowUp" : document.getElementById("settings_btn"),
+        "Enter" : document.getElementById("startgame_btn")
+    }
+
+    if(e.key in settingsBtns) {
+        var btn = settingsBtns[e.key];
+        console.log(btn);
+        btn.click();
+    }
+}
+
 function set_ranking_data(data) {
     rankingData = new RankingData(data);
     document.getElementById("ranking_ausgabe").appendChild(rankingData.table);
+}
+
+function change_ranking_settings(height,length) {
+    var rankingTable = rankingData.create_table(height,length,10);
+    document.getElementById("ranking_ausgabe").innerHTML = "";
+    document.getElementById("ranking_ausgabe").appendChild(rankingTable);
 }
 
 function preload_staticImages() {
@@ -137,12 +174,14 @@ function gameView_loop() {
     if(elapsed > fpsInterval) {
         gameView.update();
 
-        if(Math.random() >= 0.9) {
-            gameView.set_score(parseInt(gameView.live.text.score.text) + 1);
-        }
-
         if(gameView.timeLeft <= 0) {
-            gameOver();
+            gameView.set_status("gameOver");
+            gameView.update();
+            gameView.draw();
+
+            window.addEventListener("keydown", (e) => {
+                window.location.href = window.location.href;
+            });
             return;
         }
         gameView.draw();
@@ -151,6 +190,7 @@ function gameView_loop() {
     }
     requestAnimationFrame(gameView_loop);
 }
+
 
 function open_settings(btn) {
     var open = btn.dataset.openSettings;
@@ -165,6 +205,7 @@ function open_settings(btn) {
         document.getElementById("placeHolder").style.flex = "25%";
         document.getElementById("placeHolder").style.maxWidth = "25%";
         btn.dataset.openSettings = "false";
+        document.getElementById("username_input").focus();
         return;
     }
     else {
@@ -176,6 +217,7 @@ function open_settings(btn) {
         document.getElementById("placeHolder").style.flex = "8.333333%";
         document.getElementById("placeHolder").style.maxWidth = "8.333333%";
         btn.dataset.openSettings = "true";
+        document.getElementById("username_input").blur();
         return;
     }
 }
@@ -199,16 +241,23 @@ function open_test(btn) {
 
 function change_setting(e) {
     btn = e.target;
-    btnClass = btn.className.replace("settings ","");
+    if(btn.tagName == "IMG") {
+        btn = btn.parentElement;
+    }
+    btnClass = btn.className.split(" ")[0];
     btns = document.getElementsByClassName(btnClass);
 
     for(i = 0; i < btns.length; i++) {
         btns[i].dataset.targetActive = "disabled";
+        btns[i].style.removeProperty('box-shadow');
     }
+    var backgroundColor = getComputedStyle(btn).backgroundColor;
+    var boxShadow = "rgba"+backgroundColor.split("rgb")[1].split(")")[0]+",0.5)";
+    btn.style.boxShadow = "0px 0px 3px 5px "+boxShadow;
 
     btn.dataset.targetActive = "active";
 
-    if(btn.className.replace("settings ","") == "spielhoehebtns") {
+    if(btn.classList.contains("spielhoehebtns")) {
         hoehe = btn.dataset.hoehe;
         set_gamearea(hoehe);
         showCase.change_area(hoehe);
@@ -217,6 +266,22 @@ function change_setting(e) {
         length = btn.dataset.length;
         set_length(length);
     }
+
+    var activeSettings = document.querySelectorAll('[data-target-active~="active"]');
+
+    var length = "";
+    var height = "";
+    for(var i = 0; i < activeSettings.length; i++) {
+        if (activeSettings[i].hasAttribute("data-length")) {
+            length = parseInt(activeSettings[i].dataset.length);
+        }
+        if (activeSettings[i].hasAttribute("data-hoehe")) {
+            height = activeSettings[i].dataset.hoehe;
+        }
+    }
+
+    change_ranking_settings(height,length);
+    
 }
 
 
@@ -232,7 +297,7 @@ function set_gamearea(gamearea) {
 
 function start_game() {
     if(SETTINGS["username"] == "") {
-        alert("Bitte gib nen Username an Bruder!");
+        alert("Bitte geben Sie einen Usernamen an!");
         return false;
     }
 
@@ -245,8 +310,12 @@ function start_game() {
 function getReady() {
     var ui = document.getElementById("main_container");
     ui.dataset.hideMe = "true";
+    gameView.set_gameLength(parseInt(SETTINGS["length"]));
+    gameView.set_timer(parseInt(SETTINGS["length"]));
+    gameView.set_playername(SETTINGS["username"]);
     gameView.set_status("ready");
 }
+
 
 function playSound(name) {
     audioLoader.sound[name].cloneNode(true).play();

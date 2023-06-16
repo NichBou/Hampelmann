@@ -1,7 +1,7 @@
 
 class Gameview {
 
-    constructor({canvas,status,staticFrames,readyFrames,gameLength}) {
+    constructor({canvas,status,staticFrames,readyFrames,gameLength,settings}) {
         this.c = canvas;
         this.ctx = this.c.getContext("2d");
         this.width = this.c.width;
@@ -12,6 +12,7 @@ class Gameview {
         this.timeLeft = gameLength;
         this.status = status;
         this.ctx.textAlign = "center";
+        this.settings = settings;
 
         this.static = {
             currentFrame : 0,
@@ -50,14 +51,41 @@ class Gameview {
                     fillStyle : "white"
                 }
             }
-            
-            
+        }
+
+        this.gameOver = {
+            text : {
+                playerName : {
+                    text : "test",
+                    x : this.width / 2,
+                    y : this.height / 4,
+                    font : "bold 120px Arial",
+                    fillStyle : "white"
+                },
+                score : {
+                    text : "0",
+                    x : this.width / 2,
+                    y : this.height / 2 + 130,
+                    font : "bold 360px Arial",
+                    fillStyle : "white"
+                },
+                erreicht : {
+                    text : "erreicht",
+                    x : this.width / 2,
+                    y : this.height / 2 + this.height / 3,
+                    font : "bold 90px Arial",
+                    fillStyle : "white"
+                }
+            }
         }
 
         this.draw_static();
         console.log(this);
     }
 
+    set_gameLength(length) {
+        this.gameLength = length;
+    }
     set_timer(time) {
         this.live.text.timer.text = time;
     }
@@ -65,9 +93,15 @@ class Gameview {
     set_playername(name) {
         this.live.text.playerName.text = name;
     }
+    get_playername() {
+        return this.live.text.playerName.text;
+    }
 
     set_score(score) {
         this.live.text.score.text = score;
+    }
+    get_score() {
+        return parseInt(this.live.text.score.text);
     }
 
     set_status(status) {
@@ -85,6 +119,9 @@ class Gameview {
                 break;
             case "live":
                 this.update_live();
+                break;
+            case "gameOver":
+                this.update_gameOver();
                 break;
         }
     }
@@ -112,13 +149,18 @@ class Gameview {
             else {
                 this.set_status("live");
                 this.startTime = Date.now();
-                var msg = create_msg("startGame",SETTINGS);
+                var msg = create_msg("startGame",this.settings);
                 ws_send(msg);
                 return;
             }
             this.ready.timer = 0;
         }
         this.ready.timer++;
+    }
+
+    update_gameOver() {
+        this.gameOver.text.playerName.text = this.live.text.playerName.text + " hat :";
+        this.gameOver.text.score.text = this.live.text.score.text;
     }
 
     millisecondsToMinutesAndSeconds(millis) {
@@ -144,6 +186,9 @@ class Gameview {
             case "live":
                 this.draw_live();
                 break;
+            case "gameOver":
+                this.draw_gameOver();
+                break;
         }
     }
 
@@ -156,6 +201,14 @@ class Gameview {
             this.ctx.fillStyle = this.live.text[el].fillStyle;
             this.ctx.font = this.live.text[el].font;
             this.ctx.fillText(this.live.text[el].text, this.live.text[el].x, this.live.text[el].y);
+        }
+    }
+
+    draw_gameOver() {
+        for(var el in this.gameOver.text) {
+            this.ctx.fillStyle = this.gameOver.text[el].fillStyle;
+            this.ctx.font = this.gameOver.text[el].font;
+            this.ctx.fillText(this.gameOver.text[el].text, this.gameOver.text[el].x, this.gameOver.text[el].y);
         }
     }
 }

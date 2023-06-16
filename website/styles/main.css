@@ -70,15 +70,13 @@ body {
 }
 [data-target-active="active"] {
     opacity: 1;
-    border: 4px solid #a06389;
+    border: 4px solid rgb(160, 99, 137);
     color: #fffcf1;
-    background-color: #cb7ca2;
 }
 [data-target-active="disabled"] {
-    opacity : 0.5;
+    opacity : 0.3;
     border: 4px solid #91564a;
     color: #fffcf1;
-    background-color: #e1aea4;
 }
 .settingsrow {
     margin-top: 3rem;
@@ -230,4 +228,40 @@ body {
 }
 
 
+.height-low {
+    background-color: rgb(211, 180, 4);
+    border : 4px solid rgb(145, 123, 2);
+}
+.height-high {
+    background-color: rgb(255, 153, 0);
+    border : 4px solid rgb(168, 101, 0);
+}
+.height-full {
+    background-color: rgb(219, 2, 2);
+    border : 4px solid rgb(158, 0, 0);
+}
+.height-mid {
+    background-color: rgb(26, 26, 146);
+    border : 4px solid rgb(11, 11, 87);
+}
 
+.length-twenty {
+    background-color: green;
+    border : 4px solid rgb(1, 87, 1);
+}
+.length-forty {
+    background-color: rgb(41, 41, 41);
+    border : 4px solid rgb(0, 0, 0);
+}
+.length-sixty {
+    background-color: rgb(133, 133, 133);
+    border : 4px solid rgb(82, 82, 82);
+}
+.length-ninety {
+    background-color: rgb(214, 35, 80);
+    border : 4px solid rgb(145, 22, 53);
+}
+
+button:focus {
+    outline: none !important;
+}

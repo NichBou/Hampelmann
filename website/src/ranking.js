@@ -114,6 +114,8 @@ class RankingData {
     }
 
     create_table(height,length,maxAmount) {
+        console.log(height,length);
+        console.log(this.sortedData);
         var table = document.createElement("table");
         var thead = document.createElement("thead");
         var theadRow = thead.insertRow();
@@ -143,8 +145,10 @@ class RankingData {
             nameTd.className = "nameTd";
             scoreTd.className = "scoreTd";
 
-            nameTd.innerHTML = this.sortedData[height][length][y].username;
-            scoreTd.innerHTML = this.sortedData[height][length][y].score;
+            if(this.sortedData[height][length][y]) {
+                nameTd.innerHTML = this.sortedData[height][length][y].username;
+                scoreTd.innerHTML = this.sortedData[height][length][y].score;
+            }
             
             row.appendChild(nameTd);
             row.appendChild(scoreTd);
